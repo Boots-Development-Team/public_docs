@@ -1,6 +1,6 @@
 # Terms of Service
 
-**Effective date: November 22, 2026**
+**Effective date: December 19, 2026**
 
 These terms govern your use of the Discord bot "Boots" (referred to as "the bot"). By adding, using, or continuing to use the bot, you agree to these terms. If you do not agree, please do not use the bot or simply don't participate in the CUSA servers where it is used.
 
