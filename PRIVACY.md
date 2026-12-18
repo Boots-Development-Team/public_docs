@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date: November 22, 2026**
+**Effective date: December 19, 2026**
 
 This policy explains what information is collected when you use this Discord bot (referred to as "the bot"), why it is collected, and what you can ask us to do with it. It applies to the bot's stored data and to the AI features it provides.
 
@@ -39,6 +39,12 @@ To operate statistics and moderation tools, the bot records activity metadata. T
 
 Activity records themselves capture identifiers, timestamps and event types. Message text is handled separately, as described in the next section.
 
+### Invite used when you join a server
+When you join a server where the bot has permission to read the server's invites, the bot works out which invite link was used by comparing invite use counts before and after you joined. It stores the invite code (or the server's vanity URL), the ID of the member who created the invite, the time you joined, and how sure it is: exact, ambiguous or unknown. If more than one invite could have been used, or the bot cannot tell, it records "ambiguous" or "unknown" and does not guess or assign an invite. Where the bot lacks the permission to read invites, nothing is recorded for that server.
+
+### How quickly you first act after joining
+The bot works out how long it took from your most recent join to your first message, command, reaction and voice join in each server. This is calculated from the activity records described above when it is needed. It is not stored as a separate record.
+
 ### Moderation profile: message text, replies, mentions and writing style
 Taking part in a community server where the bot is used includes this moderation tracking. It is not opt-in. It covers messages members post in those servers. It does not cover direct messages, or messages sent by bots, webhooks or Discord itself. For each message, the bot records:
 
@@ -54,11 +60,13 @@ This information forms part of a long-term moderation profile. It is used to hel
 ### Roblox account links
 If you link a Roblox account, the bot stores that link and any verification status associated with it, along with moderation history tied to the Roblox account.
 
+For a Roblox account that you have linked and verified, the bot also keeps a cached copy of the account's public Roblox profile: the account creation date, previous usernames, the groups the account belongs to with its rank in each, and a badge count (up to 100). This data comes only from Roblox's public, unauthenticated web APIs. The bot does not read the account's friends list, game activity or online presence, and it does not fetch this data for accounts that are not linked and verified. The copy is refreshed at least every 7 days, and again when a staff background check is run on you.
+
 ### Usage counters
 If you use the AI features, the bot keeps a per-day count of how many AI messages you have used, so that daily limits can be enforced.
 
 ### Risk scoring
-To support staff investigations, the bot computes advisory risk and anomaly scores for members from the records described above. These scores are estimates derived from activity metadata, moderation history, and the moderation profile described above. They are accompanied by a numerical summary of the inputs used, and are never used to take an action automatically.
+To support staff investigations, the bot computes advisory risk and anomaly scores for members from the records described above. These scores are estimates derived from activity metadata, moderation history, and the moderation profile described above. The inputs can include the numeric invite, join-timing and Roblox profile values described in this section, such as how many of an inviter's earlier invitees were later banned or kicked, or the age of a linked Roblox account. They are accompanied by a numerical summary of the inputs used, and are never used to take an action automatically.
 
 ## 3. How we use your information
 
@@ -67,7 +75,7 @@ We use collected information to:
 - Provide the features you request, such as reminders, to-dos, quotes, tags and AI replies
 - Enforce daily usage limits and prevent abuse of AI features
 - Support moderation, including reviewing moderation claims and maintaining records of staff actions
-- Detect alt accounts and ban evasion, by comparing activity patterns, reply and mention relationships, and writing style between accounts
+- Detect alt accounts and ban evasion, by comparing activity patterns, reply and mention relationships, writing style, the invite accounts joined with, how quickly accounts first acted after joining, and public Roblox profile data (account age, previous usernames and group overlap with blacklisted groups) between accounts
 - Produce statistics about activity
 - Protect the operation and security of the bot
 - Comply with valid legal obligations and Discord's platform rules
@@ -105,6 +113,9 @@ We keep information for as long as the bot is operating and the information is n
   - they are kept while you participate in the community, and afterwards as part of the community's moderation history;
   - they are deleted when you make a valid deletion request under section 7, unless we are legally required to keep them.
 - Stored message text is also deleted when you delete the message, and replaced when you edit it.
+- Invite attribution records (invite code, inviter, join time and confidence) are kept for 12 months from the join and then deleted automatically.
+- The cached public Roblox profile is refreshed on a schedule while the account stays linked, and is deleted 90 days after you unlink the account.
+- Join-to-first-action timing is calculated on demand from activity records, so it is kept exactly as long as those records are kept and has no separate retention period.
 - The bot takes a daily backup. Each new backup is checked to confirm it is complete before older backups are removed, so only the most recent successful backup is kept. If a backup fails, the previous one is kept until a new backup succeeds. Access to backups is limited to the developer.
 
 Because a backup is retained, information deleted on request may still be present in that backup until the next successful backup replaces it, normally within a day. Backups are not restored for ordinary operation.
@@ -124,7 +135,7 @@ If you are the subject of a staff background check or investigation carried out 
 
 To request deletion of information tied to a specific Discord account, provide the account's user ID and state clearly that you want the data deleted. If you are not the account holder, we will ask you to demonstrate that you are a server administrator for that account before acting.
 
-Requests to see or delete your information also cover your moderation profile: your stored message text, reply and mention relationships where you were the author or the member replied to or mentioned, and your writing-style information.
+Requests to see or delete your information also cover your moderation profile: your stored message text, reply and mention relationships where you were the author or the member replied to or mentioned, and your writing-style information. They also cover your invite attribution records (as the member who joined or as the inviter) and your cached public Roblox profile.
 
 You may object to the moderation tracking described in section 2 by contacting us, and we will consider your objection. Because this tracking is part of participating in the community, you can also stop it yourself by leaving the community servers or no longer posting in them. Information already collected is then kept under the criteria in section 6 unless you ask us to delete it.
 
