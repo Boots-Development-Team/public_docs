@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date: December 27, 2026**
+**Effective date: December 28, 2026**
 
 This policy explains what information is collected when you use this Discord bot (referred to as "the bot"), why it is collected, and what you can ask us to do with it. It applies to the bot's stored data and to the AI features it provides.
 
@@ -71,6 +71,10 @@ The bot automatically analyses messages and conversations in monitored servers t
 
 To better protect minors, the bot uses age signals that members share, such as a stated age or an age role.
 
+The bot also checks images attached to messages in monitored servers. An image is downloaded from Discord's servers into memory, scored by a classifier for sexual content, and discarded straight away. For smaller images it may also read any text inside the image (English and Spanish) and check that text for scams, personal information and sexual content. Only scores, labels and the file's fingerprint are kept. The image and the text read from it are never stored, shown to staff in alerts, or used for training.
+
+Links in messages are checked against public lists of malicious sites, against lists of IP-logging services, and for lookalikes of Discord, Roblox and Steam addresses. Short links are followed from the bot's server, never from your device, to find where they lead. Invite links are looked up with Discord to see which server they point to. No member information is sent to the sites or lists involved.
+
 The results are alerts for human staff to review. The bot does not take any automatic action based on them. They are estimates and can be wrong. Where a conversation has been flagged, NVIDIA-hosted AI models may be used to review it, as described in section 5.
 
 ### Safety cases and evidence
@@ -120,7 +124,7 @@ Encryption keys are kept separately from the stored data and access to them is l
 ## 5. Who else can see your information
 
 - **Discord.** The bot operates on Discord and receives the information Discord provides in order to function. Your use of the bot is also subject to Discord's own Privacy Policy and Terms of Service.
-- **NVIDIA.** AI features are provided using AI models hosted by NVIDIA. When you use an AI feature, the messages you send, any attachments you ask the bot to describe, and — for the investigation and background-check tools — summaries of stored records, message text of the members being investigated, and public data may be transmitted to that provider so the feature can work. NVIDIA-hosted models may also be used to review conversations flagged by safety detection, in which case the flagged conversation may be sent to that provider. This information is sent for the purpose of completing your request or the safety review only, and may be processed on servers located outside your country.
+- **NVIDIA.** AI features are provided using AI models hosted by NVIDIA. When you use an AI feature, the messages you send, any attachments you ask the bot to describe, and — for the investigation and background-check tools — summaries of stored records, message text of the members being investigated, and public data may be transmitted to that provider so the feature can work. NVIDIA-hosted models may also be used to review conversations flagged by safety detection, in which case the flagged conversation may be sent to that provider. When staff use the AI-assisted investigation tool, safety case material (including uploaded evidence), records of the members being investigated, and the content of public web pages and documents linked in the case may also be sent to that provider. Images are only sent after they pass a check for sexual content; images that may contain sexual content are never sent. This information is sent for the purpose of completing your request or the safety review only, and may be processed on servers located outside your country.
 - **Search.** Web-search tools run through a search service operated for the bot, which forwards queries to public search engines to return results. Queries are sent only when a search feature is used and are not used for profiling.
 - **GitHub.** Encrypted backups are stored with GitHub as a service provider, as described in section 6.
 - **Safety reporting.** Where there is a risk to a child or to someone's safety, or where the law requires it, we may report concerns and share relevant evidence with Discord Trust & Safety, Roblox, child-protection organisations and law enforcement. Child sexual abuse material is never kept; it is reported through the proper channels.
@@ -137,7 +141,7 @@ We keep information for as long as the bot is operating and the information is n
 - Moderation records and the moderation profile (stored message text including the original text of edited and deleted messages, reply and mention relationships, and writing-style information) have **no fixed retention period**. They are kept for as long as needed to maintain the community's moderation record, using these criteria:
   - they are kept while you participate in the community, and afterwards as part of the community's moderation history;
   - they are deleted when you make a valid deletion request under section 7, unless we are legally required to keep them.
-- Safety case evidence is kept indefinitely. Records of people who are subject to a safety case can be placed on hold. See section 7 for what that means for deletion requests.
+- Safety case evidence has no fixed retention period: it is kept until a developer deletes the case. Cases on hold cannot be deleted. A short record that a case existed, who deleted it and why is kept after deletion. Records of people who are subject to a safety case can be placed on hold. See section 7 for what that means for deletion requests.
 - Attachment files are not kept, only the metadata and fingerprint described in section 2.
 - Training data is deleted after each training run. Only the trained model is kept.
 - Invite attribution records (invite code, inviter, join time and confidence) are kept for 12 months from the join and then deleted automatically.
