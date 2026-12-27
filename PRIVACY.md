@@ -55,6 +55,8 @@ Taking part in a community server where the bot is used includes this moderation
 
 Stored message text is decrypted only temporarily, in memory, when it is needed for moderation review, an investigation, alt-account analysis, safety detection or preparing training data. Decrypted text is not written to storage.
 
+During a safety review or investigation, authorised staff may also view messages directly from Discord in the servers where the bot is present, including messages the bot never stored (for example, ones sent before it joined). These are only fetched when they are linked to a case or review, every view is recorded in the access log, and they are not stored unless staff add them to a safety case as evidence.
+
 This information forms part of a long-term moderation profile. It is used to help staff identify when one person operates several accounts (alt accounts) or evades a ban, and it feeds the advisory risk and alt-account analysis described below. If you leave the community servers or stop posting in them, no new information of this kind is collected about you.
 
 ### Attachments, links, threads and other message details
