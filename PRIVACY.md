@@ -93,6 +93,8 @@ If you use the AI features, the bot keeps a per-day count of how many AI message
 ### Risk scoring
 To support staff investigations, the bot computes advisory risk and anomaly scores for members from the records described above. These scores are estimates derived from activity metadata, moderation history, and the moderation profile described above. The inputs can include the numeric invite, join-timing and Roblox profile values described in this section, such as how many of an inviter's earlier invitees were later banned or kicked, or the age of a linked Roblox account. They are accompanied by a numerical summary of the inputs used, and are never used to take an action automatically.
 
+The bot also looks for patterns across accounts to protect members: it compares new members with accounts that were banned or locked out to spot people returning on new accounts, watches for coordinated raids (bursts of joins, copied messages, mass mentions), notices when contact between an adult and a minor grows over time, and works out how closely each member is connected to accounts already flagged by staff, through replies, invites and shared Roblox groups. It stores the resulting scores and matches, not new message content. Like the other scores, these are estimates that only alert human staff; they never lead to automatic action.
+
 ## 3. How we use your information
 
 We use collected information to:
